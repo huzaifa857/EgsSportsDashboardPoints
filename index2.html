@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Date And Match Winner and Points will be shown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    label {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .answer-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-left: 4px solid #333;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      font-size: 16px;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+  <label for="questionSelect">Choose a date of a Match:</label>
+  <br>
+  <select id="questionSelect" onchange="showAnswer()">
+    <option value="">-- Select an option --</option>
+    <option value="1">30/9/25</option>
+    <option value="2">29/9/25</option>
+    <option value="3">28/9/25</option>
+    <option value="4">27/9/25</option>
+    <option value="5">26/9/25</option>
+    <option value="6">25/9/25</option>
+    <option value="7">24/9/25</option>
+    <option value="8">23/9/25</option>
+    <option value="9">22/9/25</option>
+    <option value="10">21/9/25</option>
+  </select>
+
+  <div class="answer-box" id="answerBox">
+    <!-- Answer will appear here -->
+  </div>
+
+  <script>
+    function showAnswer() {
+      const select = document.getElementById("questionSelect");
+      const answerBox = document.getElementById("answerBox");
+      const value = select.value;
+
+      const answers = {
+        "1": "5-4 Iqbal House Winner",
+        "2": "6-3 Jinnah Winner",
+        "3": "2-1 Iqbal House Winner",
+        "4": "4-2 Jinnah House Winner",
+        "5": "1-0 Iqbal House Winner",
+        "6": "6-4 Jinnah House Winner",
+        "7": "6-1 Iqbal House Winner",
+        "8": "7-6 Jinnah House Winner",
+        "9": "3-0 Iqbal House Winner",
+        "10": "5-4 Jinnah House Winner"
+      };
+
+      // Show the answer or clear box
+      if (answers[value]) {
+        answerBox.textContent = answers[value];
+      } else {
+        answerBox.textContent = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
